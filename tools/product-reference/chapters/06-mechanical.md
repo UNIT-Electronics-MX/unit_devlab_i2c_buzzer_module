@@ -1,18 +1,16 @@
 ## **6 Mechanical Information**
 
-The supplied board views identify the component and underside layouts of the UE0175 I2C Buzzer Module.
-Use the labeled drawings for fit checks; do not infer dimensions by scaling a render.
+### **6.1 Board Dimensions**
 
-### **6.1 Top View** {.section-page}
+| Feature | Nominal dimension |
+|---|---|
+| PCB outline | 27 × 10 mm |
+| Mounting hole | Ø3.1 mm |
+| Hole center | 10.8 mm from the controller end and 5 mm from the long edge |
+| J2 contact pitch | 2.54 mm |
 
-![UE0175 I2C Buzzer Module top view.](../../../hardware/resources/unit_top_v_1_0_0_ue0175_i2c_buzzer_module_3d.png){width=5.4in}
+![UE0175 dimension drawing.](../assets/board-dimensions.png){width=6.2in}
 
-### **6.2 Bottom View** {.section-page}
+### **6.2 Mounting and Clearances**
 
-![UE0175 I2C Buzzer Module bottom view.](../../../hardware/resources/unit_btm_v_1_0_0_ue0175_i2c_buzzer_module_3d.png){width=5.4in}
-
-### **6.3 Dimensional Data** {.section-page}
-
-A controlled dimensioned drawing is not available in the selected source package.
-Verify the board outline, mounting pattern, component heights, and connector
-clearances before designing an enclosure or carrier.
+Keep the buzzer sound opening clear and allow room for the direct contacts and optional connectors. Use the STEP model for enclosure layout and verify clearances against the assembled board.

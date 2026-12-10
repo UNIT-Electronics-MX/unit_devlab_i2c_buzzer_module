@@ -421,7 +421,7 @@ img {
   display: block;
   max-width: 100%;
   max-height: 210mm;
-  margin: 4mm auto;
+  margin: 2.5mm auto;
   object-fit: contain;
   break-inside: avoid;
 }
@@ -494,7 +494,7 @@ blockquote {
 }
 
 figure {
-  margin: 5mm 0;
+  margin: 3mm 0;
   break-inside: avoid;
 }
 

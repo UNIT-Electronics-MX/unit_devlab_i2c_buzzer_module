@@ -1,12 +1,13 @@
 ## **Description**
 
-The DevLab I2C Buzzer Module (MPN **UE0175**) is an I2C buzzer module in the UNIT Electronics DevLab family. The product-specific board views and any released drawings are collected under `hardware/`.
+The DevLab I2C Buzzer Module (MPN **UE0175**) uses an MLT-8530 passive buzzer with a low-side MOSFET driver. The drive signal can come from the onboard controller or from a host PWM output at J2.
 
 ### **Applications**
 
-- Buzzer output in an I2C-based prototype.
-- Evaluation of the module with a compatible host controller.
+Audible status cues, prompts, and tone generation.
 
-### **Available Documentation**
+### **Hardware Features**
 
-A product-specific schematic was not present in the selected source package. See Chapter 8 for the available source files. Confirm the electrical interface against the product-specific pinout or schematic before connecting the board.
+- PY32F003 controller and onboard power indicator.
+- One primary castellated I2C connection and two optional four-pin connector positions.
+- Released pinouts, schematic, dimension drawing, and mechanical model.

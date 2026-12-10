@@ -1,9 +1,17 @@
 ## **5 Board Operation**
 
-### **5.1 Before Connecting** {.section-page}
+### **5.1 Hardware Setup**
 
-Check the product-specific UE0175 pinout or schematic for power, ground, SDA, and SCL. The board views alone do not establish voltage limits or connector numbering.
+With power off, identify the intended connector or contacts in Section 4. Connect a compatible host and common ground, then confirm supply and signal levels before applying power.
 
-### **5.2 I2C Bus Check**
 
-After confirming the wiring and supply limits, use the generic Arduino or MicroPython I2C scanner in `software/examples/i2c/`. Set the host SDA and SCL pins for your controller. A responding address confirms only that a device acknowledged on the bus; it does not identify the module or validate its measurement protocol.
+### **5.2 Direct PWM Bring-Up**
+
+1. With power off, open the solder link marked `I2C` to isolate the controller drive.
+2. Connect the compatible host PWM output to J2 `SIG`, connect common ground, and supply the module at the verified voltage.
+3. Set the host output inactive before applying a short periodic tone. The board's MOSFET drives the buzzer from the module supply.
+4. If there is no sound, check the PWM signal at J2, supply voltage, and link continuity with the module powered off before changing connections.
+
+### **5.3 I2C Bus Check**
+
+Use the repository's Arduino or MicroPython scanner to find the module's configured address. A bus acknowledgment confirms connectivity. Use the installed firmware's documentation for tone commands, timing, and response format.

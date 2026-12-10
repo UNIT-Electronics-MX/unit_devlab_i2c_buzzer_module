@@ -1,69 +1,23 @@
 # DevLab I2C Buzzer Module Hardware
 
-## Hardware Scope
+The **UE0175** uses an MLT-8530 passive buzzer with a low-side MOSFET driver. The drive signal can come from the onboard controller or from a host PWM output at J2.
 
-This page records the available hardware files for **DevLab I2C Buzzer Module**. Values not supported by a product-specific drawing or schematic remain unspecified.
+## Connections
 
-| Field | Value |
+J1 is the primary castellated I2C position. J3 and J4 are optional 4-pin, 1 mm connector positions on the same bus. J2 pin 1 is `SIG`, pin 2 is `GND`, and pin 3 is `VCC` (schematic net `VSYS`). Use the pinout for physical orientation.
+
+[English pinout](./unit_pinout_v_1_0_0_ue0175_i2c_buzzer_module_en.pdf) · [Spanish pinout](./unit_pinout_v_1_0_0_ue0175_i2c_buzzer_module_es.pdf) · [Electrical schematic](./unit_sch__v_1_0_0_ue0175_i2c_buzzer_module.pdf)
+
+## Board Views
+
+| Top | Bottom |
 |---|---|
-| MPN | UE0175 |
+| ![UE0175 top](resources/unit_top_v_1_0_0_ue0175_i2c_buzzer_module_3d.png) | ![UE0175 bottom](resources/unit_btm_v_1_0_0_ue0175_i2c_buzzer_module_3d.png) |
 
-## Power Tree
+[Topology](resources/unit_topology_v_1_0_0_ue0175_i2c_buzzer_module.png) · [Dimension drawing](./unit_dimensions_v_1_0_0_ue0175_i2c_buzzer_module.pdf) · [STEP model](mechanics/unit_3d_v_1_0_0_ue0175_i2c_buzzer_module.step)
 
-A dedicated board-level power-tree drawing is not included in the available product-specific files.
+## Product Reference
 
-## Block Diagram
-
-A dedicated functional block diagram is not included in the available product-specific files.
-
-## Naming Rules
-
-- Product name: **DevLab I2C Buzzer Module**.
-- Product family: **UNIT DevLab ecosystem**.
-- Existing source filenames retain their published names and revisions.
-- Generated Product Reference: `unit_product_reference_v_1_1_0_ue0175_devlab_i2c_buzzer_module.pdf`.
-
-## Hardware
-
-![DevLab I2C Buzzer Module top view](resources/unit_top_v_1_0_0_ue0175_i2c_buzzer_module_3d.png)
-
-![DevLab I2C Buzzer Module bottom view](resources/unit_btm_v_1_0_0_ue0175_i2c_buzzer_module_3d.png)
-
-### Schematic
-
-[UE0175 Rev 1.0.0 schematic](unit_sch__v_1_0_0_ue0175_i2c_buzzer_module.pdf)
-
-## Pinout
-
-- [English pinout](./unit_pinout_v_1_0_0_ue0175_i2c_buzzer_module_en.pdf)
-- [Spanish pinout](./unit_pinout_v_1_0_0_ue0175_i2c_buzzer_module_es.pdf)
-
-## Dimensions
-
-- [Board dimensions preview](./resources/unit_dimensions_v_1_0_0_ue0175_i2c_buzzer_module.png)
-- [Board dimensions PDF](./unit_dimensions_v_1_0_0_ue0175_i2c_buzzer_module.pdf)
-
-## Topology
-
-- [Board topology](./resources/unit_topology_v_1_0_0_ue0175_i2c_buzzer_module.png)
-- [STEP model](./mechanics/unit_3d_v_1_0_0_ue0175_i2c_buzzer_module.step)
-
-## Pin & Connector Layout
-
-A verified product-specific connector map is not included in the available source package. Do not infer electrical pin assignments from the board renders.
-
-## Functional Description
-
-The DevLab I2C Buzzer Module is an I2C buzzer module in the UNIT Electronics DevLab family.
-
-## Applications
-
-- Audible status and alert output from an I2C host.
-- User feedback in DevLab control panels and prototypes.
-- I2C actuator integration experiments.
-
-## References
-
-- [Product Reference](../docs/hardware/unit_product_reference_v_1_1_0_ue0175_devlab_i2c_buzzer_module.pdf)
-- [Product Reference source](../tools/product-reference/README.md)
-- [Electrical schematic](unit_sch__v_1_0_0_ue0175_i2c_buzzer_module.pdf)
+- [Functional overview](../tools/product-reference/chapters/03-functional-overview.md)
+- [Board operation](../tools/product-reference/chapters/05-board-operation.md)
+- [Manual source and build instructions](../tools/product-reference/README.md)

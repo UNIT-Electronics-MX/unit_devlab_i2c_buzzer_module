@@ -87,7 +87,8 @@ done < <(
     sort -u
 )
 
-mkdir -p "$OUTPUT_DIR"
+mkdir -p "$OUTPUT_DIR/assets"
+cp "$CHAPTER_DIR"/../assets/*.png "$OUTPUT_DIR/assets/"
 
 TEMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEMP_DIR"' EXIT
@@ -107,7 +108,7 @@ CONTENTS_FILE="$TEMP_DIR/contents.md"
       text=$0
       sub(/^## /, "", text)
       gsub(/\*\*/, "", text)
-      sub(/[[:space:]]+\{\.section-page\}$/, "", text)
+      sub(/[[:space:]]+\{\.[^}]+\}$/, "", text)
       sub(/[[:space:]]+$/, "", text)
       print "- [" text "]{.toc-entry}"
     }
@@ -115,7 +116,7 @@ CONTENTS_FILE="$TEMP_DIR/contents.md"
       text=$0
       sub(/^### /, "", text)
       gsub(/\*\*/, "", text)
-      sub(/[[:space:]]+\{\.section-page\}$/, "", text)
+      sub(/[[:space:]]+\{\.[^}]+\}$/, "", text)
       sub(/[[:space:]]+$/, "", text)
       print "  - [" text "]{.toc-entry}"
     }
@@ -140,7 +141,7 @@ pandoc \
   --to=gfm \
   --metadata-file="$BOOK_FILE" \
   "${DOCUMENT_INPUTS[@]}" \
-  --output="$MARKDOWN_FILE"
+  | sed -e 's|](../assets/|](assets/|g' -e 's|src="../assets/|src="assets/|g' >"$MARKDOWN_FILE"
 
 pandoc \
   --from=markdown \

@@ -31,6 +31,8 @@ concurrency:
 jobs:
   build-and-publish-docs:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.commit-docs.outputs.publish }}
     permissions:
       contents: write
       pages: read
@@ -75,31 +77,51 @@ jobs:
         chmod +x .github/scripts/build_docs.sh
         .github/scripts/build_docs.sh
 
-    - name: Configure GitHub Pages
+    - name: Commit generated documentation
+      id: commit-docs
       if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      run: |
+        source_commit=$(git rev-parse HEAD)
+        git fetch --no-tags origin refs/heads/main
+        latest_commit=$(git rev-parse FETCH_HEAD)
+
+        if [[ "$source_commit" == "$latest_commit" ]]; then
+          git add docs/
+          if ! git diff --cached --quiet; then
+            git config --local user.email "action@github.com"
+            git config --local user.name "GitHub Action"
+            git commit -m "Auto-update hardware documentation"
+            if ! git push origin HEAD:main; then
+              git fetch --no-tags origin refs/heads/main
+              latest_commit=$(git rev-parse FETCH_HEAD)
+              if [[ "$source_commit" == "$latest_commit" ]]; then
+                echo "Failed to push generated documentation to main." >&2
+                exit 1
+              fi
+            fi
+          fi
+        fi
+
+        # An earlier execution may have committed its generated files already.
+        # Reuse this build only when the source tree still matches main.
+        if git diff --quiet "$source_commit" "$latest_commit" -- . ':(exclude)docs/'; then
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "Skipping Pages deployment because the source on main has changed."
+        fi
+
+    - name: Configure GitHub Pages
+      if: steps.commit-docs.outputs.publish == 'true'
       uses: actions/configure-pages@v5
 
     - name: Upload GitHub Pages artifact
-      if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      if: steps.commit-docs.outputs.publish == 'true'
       uses: actions/upload-pages-artifact@v4
       with:
         path: docs
 
-    - name: Commit generated documentation
-      if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-      run: |
-        git config --local user.email "action@github.com"
-        git config --local user.name "GitHub Action"
-        git add docs/
-        if ! git diff --cached --quiet; then
-          git commit -m "Auto-update hardware documentation"
-          git push origin HEAD:main
-        else
-          echo "No changes to commit"
-        fi
-
   deploy-pages:
-      if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      if: needs.build-and-publish-docs.outputs.publish == 'true'
       needs: build-and-publish-docs
       runs-on: ubuntu-latest
       permissions:
