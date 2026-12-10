@@ -20,7 +20,15 @@ Host PWM -> J2 SIG --------------+
 
 For controller operation, leave the link marked `I2C` closed. For direct PWM control, open it with power disconnected, then connect the host output to J2 `SIG` with a common ground. This isolates the controller output so the two sources cannot drive the same node. The link does not interrupt SDA or SCL.
 
-The factory address, device ID, and buzzer command set are not established by the released schematic and pinout. Confirm the firmware revision before writing I2C control commands.
+The reviewed base firmware uses fixed address `0x38`, reports DDP ID `0x0118`, and configures 100 kHz I2C. It is marked unstable pending full on-board validation. Check the installed firmware before using the following profile.
+
+| Selector | Request payload | Response |
+|---|---|---|
+| `0xA9` | Frequency (two bytes), duty percentage, duration (two bytes) | One status byte |
+| `0xAA` | No payload | One status byte |
+| `0xAB` | No payload | Active flag, frequency (two bytes), duty percentage |
+
+Send the selector and payload together. The 16-bit fields are little-endian. Read the response in a separate transaction. A status of `0x00` indicates success and `0x02` indicates an invalid value.
 
 ### **3.3 Signal Path and Integration**
 
@@ -168,7 +176,7 @@ A scanner checks which 7-bit addresses acknowledge. It does not establish a buzz
 | Add other modules | Each expected address remains distinct | Investigate conflicts before sending actuator commands. |
 | Scan after modifying the drive link | The bus can still respond because the link isolates SIGNAL | Check SIG or Q1 separately to verify acoustic output. |
 
-The currently verified hardware files do not assign a factory address or document a tone-command payload. Avoid guessing a selector based on another DevLab actuator.
+On hardware running the reviewed base firmware, check for `0x38` and verify the device ID before using the tone commands in Section 3.2.
 
 #### **3.6.2 Firmware Interface Bring-Up**
 

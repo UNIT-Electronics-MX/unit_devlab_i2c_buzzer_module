@@ -14,4 +14,4 @@ With power off, identify the intended connector or contacts in Section 4. Connec
 
 ### **5.3 I2C Bus Check**
 
-Use the repository's Arduino or MicroPython scanner to find the module's configured address. A bus acknowledgment confirms connectivity. Use the installed firmware's documentation for tone commands, timing, and response format.
+Use the repository's Arduino or MicroPython scanner at 100 kHz. The reviewed firmware responds at fixed 7-bit address `0x38` and reports ID `0x0118`. Use the base firmware tone demo and Section 3.2 for the command format after verifying the installed version. Physical-board operation is still pending validation for that firmware.
