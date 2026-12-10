@@ -22,7 +22,7 @@ For controller operation, leave the link marked `I2C` closed. For direct PWM con
 
 The factory address, device ID, and buzzer command set are not established by the released schematic and pinout. Confirm the firmware revision before writing I2C control commands.
 
-### **3.3 Signal Path and Integration** {.page-break}
+### **3.3 Signal Path and Integration**
 
 The buzzer circuit has a logic control node and a separate load current path. The controller can switch the control node through its solder link, or a host can supply the same waveform at J2 when the link is open. Use the schematic in Section 9 to follow each path.
 
@@ -35,7 +35,7 @@ The buzzer circuit has a logic control node and a separate load current path. Th
 
 Probe the logic and load paths separately. Q1 allows the host logic pin to control the buzzer without supplying the buzzer current.
 
-#### **3.3.1 Choosing a Drive Source** {.page-break}
+#### **3.3.1 Choosing a Drive Source**
 
 Choose the source before wiring the board. In controller mode the host communicates on SDA and SCL. In direct mode the host drives J2 SIG with a periodic signal.
 
@@ -47,7 +47,7 @@ Choose the source before wiring the board. In controller mode the host communica
 
 Do not connect a host output to SIG while the controller output is still connected. Switch modes with power removed, then check for continuity through the solder link before powering up.
 
-#### **3.3.2 Signal States at the Driver** {.page-break}
+#### **3.3.2 Signal States at the Driver**
 
 Q1 is a low-side switch. Its source is at ground and its drain is at the switched buzzer terminal. Compare the gate and drain waveforms at the same time so that a control problem can be separated from a load problem.
 
@@ -60,7 +60,9 @@ Q1 is a low-side switch. Its source is at ground and its drain is at the switche
 
 This table describes switching behavior. It does not establish guaranteed logic thresholds for the assembled module. Section 2 lists the limits that require verification.
 
-#### **3.3.3 PWM Timing and the Passive Buzzer** {.page-break}
+### **3.4 PWM Drive and Waveform Verification**
+
+#### **3.4.1 PWM Timing and the Passive Buzzer**
 
 The waveform period sets the electrical excitation frequency. Duty cycle controls the on-time within each period, and the burst duration controls how long that waveform is applied. All three settings can be varied independently in a direct-PWM test.
 
@@ -73,7 +75,7 @@ The waveform period sets the electrical excitation frequency. Duty cycle control
 
 A steady GPIO level supplies no periodic excitation. For a first test, choose a short burst within the verified operating limits of the installed buzzer and measure the actual waveform before adjusting the tone.
 
-#### **3.3.4 Interpreting a PWM Capture** {.page-break}
+#### **3.4.2 Interpreting a PWM Capture**
 
 The arithmetic below illustrates how to read a scope capture. The example values describe hypothetical waveforms, not UE0175 tone limits or recommendations.
 
@@ -86,7 +88,7 @@ The arithmetic below illustrates how to read a scope capture. The example values
 
 If the measured frequency differs from the host setting, confirm the hardware timer, pin multiplexing, and timebase before troubleshooting the module. If frequency is correct but the sound is weak, next compare the actual voltage across the buzzer and the supply behavior under load.
 
-#### **3.3.5 Control and Load Waveforms** {.page-break}
+#### **3.4.3 Control and Load Waveforms**
 
 A two-channel oscilloscope can correlate the controller or host signal with the driver output. Clip the references to module GND and use a common timebase. Measure directly across the buzzer with a suitable differential setup if the two terminals must be compared.
 
@@ -99,7 +101,7 @@ A two-channel oscilloscope can correlate the controller or host signal with the 
 
 Save one known-good trace with the supply, frequency, duty cycle, and burst duration recorded. Repeat the same capture if firmware, host, or wiring changes.
 
-#### **3.3.6 Power and Signal Return** {.page-break}
+#### **3.4.4 Power and Signal Return**
 
 J2 and the I2C positions share VSYS and GND. The power LED may remain lit even when a brief load transient affects the controller, so verify the rail while a tone is playing.
 
@@ -112,7 +114,9 @@ J2 and the I2C positions share VSYS and GND. The power LED may remain lit even w
 
 If a reset follows a tone, compare the voltage at the host and at the module. This separates wiring losses from disturbances already present at the power source.
 
-#### **3.3.7 Choosing a Quiet Startup State** {.page-break}
+### **3.5 Startup Behavior and Tone Control**
+
+#### **3.5.1 Choosing a Quiet Startup State**
 
 The driver should remain quiet while the host initializes. R18 biases the control node low when undriven, but firmware or external wiring can override it.
 
@@ -125,7 +129,7 @@ The driver should remain quiet while the host initializes. R18 biases the contro
 
 Test startup by capturing SIG from power application through the first valid command. This can reveal a short transient that a multimeter or audible test misses.
 
-#### **3.3.8 Designing Audible Patterns** {.page-break}
+#### **3.5.2 Designing Audible Patterns**
 
 A host can build patterns from separate tone bursts and silent gaps. Keep these timing concepts distinct from the electrical PWM period. One application can use the same verified tone for all cues and vary only the envelope.
 
@@ -138,7 +142,7 @@ A host can build patterns from separate tone bursts and silent gaps. Keep these 
 
 Capture both a full envelope and a short segment of one burst. The first confirms application timing. The second confirms the underlying PWM signal.
 
-#### **3.3.9 Direct Control State Machine** {.page-break}
+#### **3.5.3 Direct Control State Machine**
 
 A nonblocking host design keeps I2C, user inputs, or other work responsive while a PWM timer generates the carrier. Advance the tone envelope from elapsed time, and leave the timer responsible for individual cycles.
 
@@ -151,7 +155,9 @@ A nonblocking host design keeps I2C, user inputs, or other work responsive while
 
 Keep one owner for the PWM pin. If two application components request sound, let a single scheduler choose replacement, queueing, or cancellation so a late callback cannot restart a stopped tone.
 
-#### **3.3.10 I2C Address Discovery** {.page-break}
+### **3.6 I2C Discovery and Firmware Integration**
+
+#### **3.6.1 I2C Address Discovery**
 
 A scanner checks which 7-bit addresses acknowledge. It does not establish a buzzer command or show whether the PA2 link is closed. Start with one module so the result can be attributed to the board at hand.
 
@@ -164,7 +170,7 @@ A scanner checks which 7-bit addresses acknowledge. It does not establish a buzz
 
 The currently verified hardware files do not assign a factory address or document a tone-command payload. Avoid guessing a selector based on another DevLab actuator.
 
-#### **3.3.11 Firmware Interface Bring-Up** {.page-break}
+#### **3.6.2 Firmware Interface Bring-Up**
 
 When the installed firmware contract is available, record the address, identity, command, units, response size, and any start/stop behavior. Verify each item before enabling an application to generate tones automatically.
 
@@ -177,7 +183,7 @@ When the installed firmware contract is available, record the address, identity,
 
 Bus transport and acoustic behavior are separate checks. A valid transaction can coexist with a quiet buzzer if the drive link is open or the load stage is not switching.
 
-#### **3.3.12 Interpreting I2C and Acoustic Results** {.page-break}
+#### **3.6.3 Interpreting I2C and Acoustic Results**
 
 Use the pair of I2C and acoustic observations to choose a measurement, rather than replacing several parts at once.
 
@@ -191,7 +197,9 @@ Use the pair of I2C and acoustic observations to choose a measurement, rather th
 
 Record the observed waveform with each diagnosis. The same symptom, such as no sound, can come from wiring, firmware, driver operation, or how the buzzer is mounted.
 
-#### **3.3.13 Acoustic Integration in an Enclosure** {.page-break}
+### **3.7 Mechanical Integration and Acceptance Tests**
+
+#### **3.7.1 Acoustic Integration in an Enclosure**
 
 Evaluate output in the intended mounting position. A cover, adhesive, foam, or a nearby wall can affect what a user hears even when the electrical drive remains unchanged.
 
@@ -204,7 +212,7 @@ Evaluate output in the intended mounting position. A cover, adhesive, foam, or a
 
 These comparisons provide application-specific evidence. Sound pressure and frequency-response limits are not specified for the assembled module by the released board documents.
 
-#### **3.3.14 Direct PWM Acceptance Test** {.page-break}
+#### **3.7.2 Direct PWM Acceptance Test**
 
 Run this sequence after changing a host, harness, or installed buzzer. Set acceptance limits from the application and verified component data before testing.
 
@@ -218,7 +226,7 @@ Run this sequence after changing a host, harness, or installed buzzer. Set accep
 
 If a step fails, keep later results separate until the failing condition has been corrected. This keeps setup failures from being mistaken for acoustic limitations.
 
-#### **3.3.15 Controller-Mode Acceptance Test** {.page-break}
+#### **3.7.3 Controller-Mode Acceptance Test**
 
 Use a known firmware release and one board for this sequence. Confirm the supported command definitions before testing the sound output.
 
@@ -232,9 +240,9 @@ Use a known firmware release and one board for this sequence. Confirm the suppor
 
 Repeat the check at the final bus topology if other I2C devices will share the bus. Reproduce the same tone before comparing timing or audibility.
 
-#### **3.3.16 Support Capture and Handoff** {.page-break}
+#### **3.7.4 Support Capture and Handoff**
 
-A useful issue report identifies the drive mode and shows where the observed behavior first differs from the expected path. Attach an annotated capture with the same ground reference and a visible time scale.
+Identify the drive mode and the first failed stage. Label each measured node using the schematic in Section 9 and include the ground reference and time scale.
 
 | Record | Example of what to include |
 | --- | --- |
@@ -244,5 +252,3 @@ A useful issue report identifies the drive mode and shows where the observed beh
 | Electrical evidence | VSYS at idle and under load, SIG, and Q1 drain trace. |
 | Mechanical conditions | Open bench or installed enclosure, and buzzer opening clearance. |
 | Outcome | Whether address scan, driver switching, and acoustic output each passed. |
-
-Use the hardware and connection references in Sections 4 and 9 to identify the exact node or pad in every measurement.
