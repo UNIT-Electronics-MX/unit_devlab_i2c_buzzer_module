@@ -32,15 +32,6 @@ The DevLab I2C Buzzer Module is an I2C buzzer module in the UNIT Electronics Dev
 - User feedback in DevLab control panels and prototypes.
 - I2C actuator integration experiments.
 
-## Resources
-
-- [Schematic diagram](hardware/unit_sch__v_1_0_0_ue0175_i2c_buzzer_module.pdf)
-- [Hardware files and board views](hardware/README.md)
-- [Product reference source](tools/product-reference/README.md)
-- [Generic I2C scanner examples](software/README.md)
-
-The [UE0175 Rev 1.0.0 schematic](hardware/unit_sch__v_1_0_0_ue0175_i2c_buzzer_module.pdf) is available. Confirm it matches the physical board before using its signal or power connections.
-
 ## 📝 License
 
 All hardware and documentation in this project are licensed under the **MIT License**.
