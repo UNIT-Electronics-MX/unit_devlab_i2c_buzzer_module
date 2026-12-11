@@ -30,6 +30,8 @@ The reviewed base firmware uses fixed address `0x38`, reports DDP ID `0x0118`, a
 
 Send the selector and payload together. The 16-bit fields are little-endian. Read the response in a separate transaction. A status of `0x00` indicates success and `0x02` indicates an invalid value.
 
+For `PLAY` (`0xA9`), send the selector and all five payload bytes in one I2C write. Encode frequency and duration low byte first, with duty as one percentage byte between them. The documented profile accepts 100–10000 Hz, 1–99% duty, and 0–65535 ms duration. A duration of zero requests continuous playback. At address `0x38`, the frame `A9 B8 01 32 F4 01` requests 440 Hz at 50% for 500 ms. Read one status byte after approximately 10 ms for this write profile. The reported results are `0x00` for success and `0x02` for an invalid request.
+
 ### **3.3 Signal Path and Integration**
 
 The buzzer circuit has a logic control node and a separate load current path. The controller can switch the control node through its solder link, or a host can supply the same waveform at J2 when the link is open. Use the schematic in Section 9 to follow each path.
