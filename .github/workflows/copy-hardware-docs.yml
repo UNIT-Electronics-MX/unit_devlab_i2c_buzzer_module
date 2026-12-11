@@ -91,19 +91,33 @@ jobs:
             git config --local user.email "action@github.com"
             git config --local user.name "GitHub Action"
             git commit -m "Auto-update hardware documentation"
-            if ! git push origin HEAD:main; then
+            for attempt in 1 2 3; do
+              if push_log=$(git push origin HEAD:main 2>&1); then
+                printf '%s\n' "$push_log"
+                break
+              fi
+              printf '%s\n' "$push_log" >&2
               git fetch --no-tags origin refs/heads/main
               latest_commit=$(git rev-parse FETCH_HEAD)
-              if [[ "$source_commit" == "$latest_commit" ]]; then
-                echo "Failed to push generated documentation to main." >&2
+              if [[ "$source_commit" != "$latest_commit" ]]; then
+                break
+              fi
+              if [[ "$push_log" != *"fatal error in commit_refs_rules"* ]]; then
+                echo "::error::Failed to push generated documentation to main."
                 exit 1
               fi
-            fi
+              if [[ "$attempt" == 3 ]]; then
+                echo "::warning::GitHub rejected the generated docs commit after three attempts. Pages can publish the artifact if the source still matches main."
+                break
+              fi
+              sleep "$((5 * attempt))"
+            done
           fi
         fi
 
-        # An earlier execution may have committed its generated files already.
-        # Reuse this build only when the source tree still matches main.
+        # Verify the current source even when the generated commit could not be pushed.
+        git fetch --no-tags origin refs/heads/main
+        latest_commit=$(git rev-parse FETCH_HEAD)
         if git diff --quiet "$source_commit" "$latest_commit" -- . ':(exclude)docs/'; then
           echo "publish=true" >> "$GITHUB_OUTPUT"
         else
