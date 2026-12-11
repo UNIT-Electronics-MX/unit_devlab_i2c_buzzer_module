@@ -260,3 +260,16 @@ Identify the drive mode and the first failed stage. Label each measured node usi
 | Electrical evidence | VSYS at idle and under load, SIG, and Q1 drain trace. |
 | Mechanical conditions | Open bench or installed enclosure, and buzzer opening clearance. |
 | Outcome | Whether address scan, driver switching, and acoustic output each passed. |
+
+### **3.8 Tone Transition Verification**
+
+A tone can work in a steady-state test and still produce a chirp during startup or a frequency change. Capture the PWM signal from before the transition through the first stable cycles. If the host controls PWM directly, compare the timer update with the physical output.
+
+| Transition | What to Compare | What to Check |
+| --- | --- | --- |
+| Reset to idle | Host reset and the driver input | Look for an unintended pulse while the GPIO is being configured. |
+| Idle to tone | Start request and first complete PWM period | Compare the first period and pulse width with the settled waveform. |
+| Tone A to tone B | Final period of A and first period of B | Check whether frequency and duty-cycle updates take effect on the same period. |
+| Tone to idle | Stop request, last pulse, and idle level | Check whether a partial pulse or a delayed stop explains an audible click. |
+
+If the waveform at the driver input is correct but the sound changes when the enclosure is fitted, repeat the test with the same waveform and supply in both mechanical configurations.
